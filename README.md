@@ -1,21 +1,28 @@
-# Stock vs Ledger Explained for Odoo 19
+# Stock vs Ledger Explained for Odoo 18
 
-The stock value in Inventory and the stock account in Accounting do not agree. This module shows which product, document and reason make up the difference. It explains and never books anything. Free and open source.
+The stock value in Inventory and the stock account in Accounting do not agree. This module shows which product, document and reason make up the difference. It also shows what is open on the interim accounts, per order. It explains and never books anything. Free and open source.
 
-**Example** from the demo company: stock value 11,826, ledger value 11,816. The difference of 10 is made of these lines:
+**Example** from the demo company: stock value 13,444, ledger value 13,434. The difference of 10 is made of these lines:
 
 | Reason | Difference |
 |---|---|
-| Received, not billed | 2,180 |
-| Delivered, not invoiced | -1,300 |
-| Billed, not received | -600 |
-| Journal entry by hand | -250 |
-| Credit note without a return | 104 |
-| Cost changed after delivery | -70 |
-| Stock count or scrap | -54 |
+| Journal entry by hand | -5,120 |
+| No journal entry | 4,680 |
+| Entry was reversed | -1,300 |
+| Entry not posted | 1,200 |
+| Entry with another amount | 810 |
+| Bill or invoice on stock account | -600 |
+| Valuation is not automated | 340 |
 | **Total** | **10** |
 
-The difference here is compared with what the last closing already booked. See the [user guide](docs/user-guide.md).
+The interim accounts show a balance of -100. Behind it:
+
+| Reason | Open amount |
+|---|---|
+| Received, not billed | -940 |
+| Billed, not received | 600 |
+| Delivered, not invoiced | 240 |
+| **Total** | **-100** |
 
 ## Module
 
@@ -25,7 +32,7 @@ The difference here is compared with what the last closing already booked. See t
 
 ## Install
 
-1. Download this repository, branch `19.0`, and add its folder to `addons_path`.
+1. Download this repository, branch `18.0`, and add its folder to `addons_path`.
 2. Restart Odoo. Turn on developer mode and choose **Apps > Update Apps List**.
 3. Remove the **Apps** filter, search for **Stock vs Ledger Explained** and press **Activate**.
 
@@ -33,8 +40,8 @@ It also installs Purchase, Sales and Inventory. Try new modules on a copy of you
 
 ## Good to know
 
-- It is for Odoo 19 only. Odoo 20 shows four reasons itself, but not the product and the document.
-- It is made for perpetual valuation. Known limits are in the [module README](dnw_stock_ledger_explain/README.md).
+- This branch is for Odoo 18, Community and Enterprise. Odoo 19 books stock in another way, so the report on branch `19.0` has other reasons.
+- It is made for **Automated** inventory valuation. Known limits are in the [module README](dnw_stock_ledger_explain/README.md).
 
 ## Documents
 
