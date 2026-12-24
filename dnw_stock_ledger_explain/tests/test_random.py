@@ -8,57 +8,35 @@ from .common import LedgerCase
 @tagged("post_install", "-at_install")
 class TestRandom(LedgerCase):
 
-    def _run(self, seed, steps=45):
-        """Random business in random order. The total and the split must always hold."""
-        rand = random.Random(seed)
-        products = [self._product(f"{method} {number}", method)
-                    for method in ("standard", "average", "fifo") for number in range(2)]
-        purchases, sales, bills, invoices = [], [], [], []
-        for step in range(steps):
-            product = rand.choice(products)
-            action = rand.choice(["buy", "buy", "sell", "sell", "bill", "bill", "invoice", "invoice", "count",
-                                  "cost", "vendor_return", "customer_return", "credit", "close", "entry"])
-            if action == "buy":
-                purchases.append(self._purchase(product, rand.randint(1, 12), rand.choice([7, 10, 11.5, 13.33])))
-            elif action == "sell":
-                sales.append(self._sale(product, rand.randint(1, 9)))
-            elif action == "bill" and purchases:
-                order = purchases.pop(rand.randrange(len(purchases)))
-                bills.append(self._bill(order, price=rand.choice([None, 9, 12.25])))
-            elif action == "invoice" and sales:
-                invoices.append(self._invoice(sales.pop(rand.randrange(len(sales)))))
-            elif action == "count":
-                self._count(product, rand.randint(0, 20))
-            elif action == "cost" and product.cost_method != "fifo":
-                self._set_cost(product, rand.choice([8, 10, 12.5]))
-            elif action == "vendor_return" and purchases:
-                self._return(rand.choice(purchases).picking_ids[:1], 1)
-            elif action == "customer_return" and sales:
-                self._return(rand.choice(sales).picking_ids[:1], 1)
-            elif action == "credit" and (bills or invoices):
-                self._credit(rand.choice(bills + invoices), quantity=1)
-            elif action == "close" and self._odoo_difference():
-                self._close()
-            elif action == "entry":
-                self._entry(rand.randint(-20, 20) or 5)
-            self._pass_time()
-            if step % 9 == 8:
-                report = self._report()
-                ours = {}
-                for line in report.line_ids:
-                    ours[line.account_id.id] = ours.get(line.account_id.id, 0) + line.difference
-                ours = {account: round(amount, 2) for account, amount in ours.items() if round(amount, 2)}
-                self.assertEqual(ours, self._odoo_difference(), f"seed {seed}, step {step}")
-                bad = report.line_ids.filtered(lambda line: line.reason in ("unexplained", "closing"))
-                self.assertFalse(bad.mapped(lambda line: (line.reason, line.product_id.name, line.difference)),
-                                 f"seed {seed}, step {step}")
-
-    def test_random_1(self):
-        for seed in range(3):
+    def test_random_stories(self):
+        """Many random steps. The lines must always add up, and only touched entries may show."""
+        for seed in range(4):
+            rng = random.Random(seed)
+            products = [self._product(f"{method} {seed}", method) for method in ("standard", "average", "fifo")]
             with self.subTest(seed=seed):
-                self._run(seed)
-
-    def test_random_2(self):
-        for seed in range(3, 6):
-            with self.subTest(seed=seed):
-                self._run(seed)
+                for _step in range(12):
+                    product = rng.choice(products)
+                    action = rng.choice(("receive", "deliver", "count", "cost"))
+                    if action == "receive":
+                        self._receive(product, rng.randint(1, 20), rng.choice((9.99, 10.33, 12, 7.77)))
+                    elif action == "deliver":
+                        self._deliver(product, rng.randint(1, 15))
+                    elif action == "count":
+                        self._count(product, rng.randint(0, 30))
+                    elif product.cost_method != "fifo" and product.quantity_svl > 0:
+                        product.standard_price = rng.choice((8.11, 11.5, 13))
+                self.assertRows([], msg=f"seed {seed}")
+        entries = self.env["stock.valuation.layer"].search(
+            [("company_id", "=", self.company.id), ("account_move_id", "!=", False)]).account_move_id
+        for number, entry in enumerate(random.Random(9).sample(list(entries), 9)):
+            if number % 3 == 0:
+                entry.button_draft()
+            elif number % 3 == 1:
+                self._change_amount(entry, 1.23)
+            else:
+                entry._reverse_moves([{"date": entry.date}], cancel=True)
+        self._entry(33.33)
+        report = self.assertRows(None)
+        self.assertEqual(
+            set(self._stock_lines(report).mapped("reason")), {"not_posted", "other_amount", "reversed", "by_hand"})
+        self.assertEqual(len(self._stock_lines(report)), 10)

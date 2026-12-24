@@ -1,52 +1,55 @@
 <section class="container" style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; color:#141821; background-color:#fbfbfc; padding:24px 16px">
 <img src="icon.png" alt="DW icon" width="64" height="64" style="width:64px; height:64px; margin-bottom:12px"/>
 <h1 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:34px; font-weight:600; line-height:1.15; color:#141821; margin:0 0 8px 0">Stock vs Ledger Explained</h1>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#141821; margin:0 0 12px 0">See why the stock value and the ledger differ, per product and document. It explains and never books anything.</p>
-<p style="margin:0 0 8px 0"><span style="display:inline-block; font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Odoo 19</span>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#141821; margin:0 0 12px 0">See why the stock value and the ledger differ, and what is open on the interim accounts, per product and document. It explains and never books anything.</p>
+<p style="margin:0 0 8px 0"><span style="display:inline-block; font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Odoo 17</span>
 <span style="display:inline-block; font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Community and Enterprise</span>
 <span style="display:inline-block; font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Free, LGPL-3</span>
 </p>
 <img src="01_overview_ee.png" alt="Enterprise: the report with stock value, ledger value, difference and the reasons" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
 <h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">The problem</h2>
 <h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Two numbers that should agree</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Inventory says what the stock is worth. Accounting has its own balance. At month end they can differ, and Odoo shows one total per account.</p>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Inventory says what the stock is worth. Accounting has its own balance. With automated valuation they should agree. Often they do not, and Odoo does not show why.</p>
 <h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">A small total can hide large items</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">In our demo company the difference is 10. Behind it are, among others, 4,680 of goods received without a bill and 1,300 of goods delivered without an invoice.</p>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Which product? Which order?</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">The closing entry books the total. It does not name the product, the order or the reason.</p>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">In our demo company the difference is 10. Behind it are, among others, a missing entry of 4,680 and a correction of 4,870 that somebody typed by hand.</p>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Interim accounts that never become empty</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Goods received and not billed, delivered and not invoiced: the accounts show journal items, not the orders and the reason.</p>
 <h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">How it works</h2>
 <h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">1. Open the report</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Under Accounting &gt; Reporting &gt; Stock and Ledger Differences (in Community: Invoicing) you see Stock Value, Ledger Value and Difference, then one row per account and reason with a short hint what to do.</p>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Under Accounting &gt; Reporting &gt; Stock and Ledger Differences (in Community: Invoicing) you see Stock Value, Ledger Value, Difference and Interim Accounts, then one row per account and reason with a short hint what to do.</p>
 <img src="01_overview_ce.png" alt="Community: rows per reason with amounts and the column What to do" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
 <h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">2. Look at the lines</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Each line has a reason, a document, a product and a status: New, Changed, Solved or Already booked, compared with the last closing.</p>
-<img src="02_lines_ce.png" alt="Community: list of lines with document, product, amounts and status" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">3. Open the document</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">The button next to a document opens it. Enter the missing bill or invoice, then press Calculate again.</p>
-<img src="03_document_ce.png" alt="Community: a document opened from a line of the report" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Stock Lines compares each stock move with its own journal entry. Each line has a reason, a document, a product and the entry.</p>
+<img src="02_lines_ce.png" alt="Community: list of lines with document, product and amounts" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">3. Look at the interim accounts</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Interim Lines compares the goods of each order with its bills or invoices. It shows the open quantity and the open amount.</p>
+<img src="03_interim_ce.png" alt="Community: open orders with quantity and amount" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">4. Open the document</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">The button next to a document opens it. Post the draft bill, or correct the entry, then press Calculate again.</p>
+<img src="04_document_ce.png" alt="Community: a document opened from a line of the report" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
 <h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Example with numbers</h2>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Demo company: stock value 11,826, ledger value 11,816. Each amount is what changed since the last closing.</p>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Demo company: stock value 13,444, ledger value 13,434.</p>
 <table class="table table-bordered" style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:15px; color:#141821; width:100%; border:1px solid #d9dce3; margin:0 0 12px 0">
 <thead><tr><th style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top; background-color:#f0f1f4">Reason</th><th style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top; background-color:#f0f1f4">Difference</th></tr></thead>
 <tbody>
-<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Received, not billed</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">2,180</td></tr>
-<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Delivered, not invoiced</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">-1,300</td></tr>
-<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Billed, not received</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">-600</td></tr>
-<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Journal entry by hand</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">-250</td></tr>
-<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Credit note without a return</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">104</td></tr>
-<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Cost changed after delivery</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">-70</td></tr>
-<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Stock count or scrap</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">-54</td></tr>
+<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Journal entry by hand</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">-5,120</td></tr>
+<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">No journal entry</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">4,680</td></tr>
+<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Entry was reversed</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">-1,300</td></tr>
+<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Entry not posted</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">1,200</td></tr>
+<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Entry with another amount</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">810</td></tr>
+<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Bill or invoice on stock account</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">-600</td></tr>
+<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Valuation is not automated</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">340</td></tr>
 <tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top"><strong>Total</strong></td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top"><strong>10</strong></td></tr>
 </tbody>
 </table>
 <h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">What you get</h2>
 <ul style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#141821; padding-left:20px; margin:0 0 12px 0">
+<li style="margin-bottom:6px">Stock moves without an entry, and entries that are in draft, changed, reversed or in another period.</li>
+<li style="margin-bottom:6px">Bills and journal entries booked by hand on the stock account.</li>
 <li style="margin-bottom:6px">Goods received and not billed, billed and not received, delivered and not invoiced, invoiced and not delivered.</li>
 <li style="margin-bottom:6px">Returns without a credit note and credit notes without a return.</li>
-<li style="margin-bottom:6px">Price differences and cost changes, such as a price that arrives after the goods were sold.</li>
-<li style="margin-bottom:6px">Stock counts, transfers without an order, bills and invoices without an order, journal entries by hand.</li>
-<li style="margin-bottom:6px">Manufacturing, landed costs and Point of Sale when you use them.</li>
-<li style="margin-bottom:6px">A copy of the open items at each closing, so you see what is new and what is solved.</li>
+<li style="margin-bottom:6px">Landed costs, manufacturing, dropshipping and Point of Sale when you use them.</li>
+<li style="margin-bottom:6px">A report for a past date.</li>
 <li style="margin-bottom:6px">Filters, grouping and a pivot view, and Odoo's normal export.</li>
 <li style="margin-bottom:6px">For accounting users. They need no Inventory, Purchase or Sales rights to see the report.</li>
 </ul>
@@ -73,30 +76,41 @@
 <img src="02_lines_ee.png" alt="Enterprise: the list of lines" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
 </div>
 </div>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">The interim accounts</h3>
+<div class="row">
+<div class="col-12 col-md-6">
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Community</p>
+<img src="03_interim_ce.png" alt="Community: open orders on the interim accounts" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+</div>
+<div class="col-12 col-md-6">
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Enterprise</p>
+<img src="03_interim_ee.png" alt="Enterprise: open orders on the interim accounts" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+</div>
+</div>
 <h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Good to know</h2>
 <ul style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#141821; padding-left:20px; margin:0 0 12px 0">
 <li style="margin-bottom:6px">It explains. It never books or corrects anything.</li>
-<li style="margin-bottom:6px">It is for Odoo 19 only. Odoo 20 shows four reasons itself, but not the product and the document.</li>
-<li style="margin-bottom:6px">It is made for perpetual valuation. With periodic valuation every product shows one amount, Booked at closing only.</li>
-<li style="margin-bottom:6px">A closing made before the installation gives one line per account, Older or changed closing entry, until the next closing.</li>
-<li style="margin-bottom:6px">Products valued by lot are not split further.</li>
-<li style="margin-bottom:6px">A report for a past date can differ from what you saw then, because later bills change old stock values.</li>
+<li style="margin-bottom:6px">This version is for Odoo 17. Odoo 19 books stock in another way, so the report there has other reasons.</li>
+<li style="margin-bottom:6px">It is made for Automated inventory valuation. A product with manual valuation shows one amount.</li>
+<li style="margin-bottom:6px">In Community, Odoo itself has no setting to turn on automated valuation. The user guide lists the steps.</li>
+<li style="margin-bottom:6px">The interim part needs Anglo-Saxon accounting on the company.</li>
+<li style="margin-bottom:6px">The interim part uses the stock input and output accounts of the product categories.</li>
 <li style="margin-bottom:6px">Installing it also installs Purchase, Sales and Inventory.</li>
-<li style="margin-bottom:6px">Measured with 10,000 products and 200,000 stock moves: 12 seconds and up to 1.9 GB of memory. Check your server limits for larger databases.</li>
+<li style="margin-bottom:6px">Measured with 100,000 stock moves and 5,000 open lines: about 2 seconds. Thousands of open orders were not measured.</li>
 </ul>
 <h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Set up in three steps</h2>
 <ul style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#141821; padding-left:20px; margin:0 0 12px 0">
 <li style="margin-bottom:6px"><strong>Install</strong> the module Stock vs Ledger Explained. There is nothing to configure.</li>
-<li style="margin-bottom:6px"><strong>Check the rights:</strong> accounting Administrator, or in Enterprise also Read-only or Bookkeeper.</li>
+<li style="margin-bottom:6px"><strong>Check the rights:</strong> Billing Administrator in Community, Accountant in Enterprise, there also Read-only or Bookkeeper.</li>
 <li style="margin-bottom:6px"><strong>Open</strong> Accounting &gt; Reporting &gt; Stock and Ledger Differences.</li>
 </ul>
 <h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Questions and answers</h2>
 <h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Does it change my books?</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">No. The only thing it saves is its own copy of the open items at each closing.</p>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">No. It only reads.</p>
 <h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">The difference is 0. Is everything fine?</h3>
 <p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Not always. Amounts can cancel each other. Look at the lines.</p>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">How do I make the closing entry?</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">With Odoo's own function. In Enterprise: Accounting &gt; Review &gt; Inventory &gt; Inventory Valuation, then Generate Entry. Community has no menu for that screen. The copy is also made at Odoo's automatic closing.</p>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Why is the interim part empty?</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Nothing is open, or Anglo-Saxon accounting is off for the company. Bills and invoices do not use the interim accounts then.</p>
 <h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Can I look at a month end later?</h3>
 <p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Yes. Set the date and press Calculate.</p>
 <h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">About</h2>
