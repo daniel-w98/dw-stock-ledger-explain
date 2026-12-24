@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_snapshot_readonly,snapshot readonly,model_dnw_stock_ledger_snapshot,account.group_account_readonly,1,0,0,0
+access_snapshot_manager,snapshot manager,model_dnw_stock_ledger_snapshot,account.group_account_manager,1,0,0,0
+access_snapshot_line_readonly,snapshot line readonly,model_dnw_stock_ledger_snapshot_line,account.group_account_readonly,1,0,0,0
+access_snapshot_line_manager,snapshot line manager,model_dnw_stock_ledger_snapshot_line,account.group_account_manager,1,0,0,0
+access_report_readonly,report readonly,model_dnw_stock_ledger_report,account.group_account_readonly,1,1,1,1
+access_report_manager,report manager,model_dnw_stock_ledger_report,account.group_account_manager,1,1,1,1
+access_line_readonly,line readonly,model_dnw_stock_ledger_line,account.group_account_readonly,1,0,0,0
+access_line_manager,line manager,model_dnw_stock_ledger_line,account.group_account_manager,1,0,0,0
+access_summary_readonly,summary readonly,model_dnw_stock_ledger_summary,account.group_account_readonly,1,0,0,0
+access_summary_manager,summary manager,model_dnw_stock_ledger_summary,account.group_account_manager,1,0,0,0

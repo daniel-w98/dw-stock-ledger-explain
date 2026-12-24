@@ -1,0 +1,742 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dnw_stock_ledger_explain
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260817\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 20:40+0000\n"
+"PO-Revision-Date: 2026-12-24 20:40+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "A draft bill exists"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "A draft invoice exists"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__account_id
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot_line__account_id
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_summary__account_id
+#: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_line_search
+msgid "Account"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_line_search
+msgid "Already Booked"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__state__booked
+msgid "Already booked"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot_line__amount
+msgid "Amount"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__amount_closing
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_summary__amount_closing
+msgid "At Last Closing"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__billed_not_received
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__billed_not_received
+msgid "Billed, not received"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_report_form
+msgid ""
+"Bills that arrive later also change the stock value of a past date, so this can differ\n"
+"                    from what you saw on that day."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__periodic
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__periodic
+msgid "Booked at closing only"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__other_account
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__other_account
+msgid "Booked on another account"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_report_form
+msgid "Calculate"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_report__calculated_on
+msgid "Calculated On"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__state__changed
+#: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_line_search
+msgid "Changed"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_line_search
+msgid "Changes the Difference"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Check that the entry was reversed."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Check the account of the bill and the category."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Check the delivery. There is no sales order."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Check the entry. It has no stock document."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Check the receipt. There is no purchase order."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Close the session."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot__closing_move_id
+msgid "Closing Move"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model,name:dnw_stock_ledger_explain.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__company_id
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_report__company_id
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot__company_id
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot_line__company_id
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_summary__company_id
+msgid "Company"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Compare the bill with the receipt."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Compare the invoice with the delivery."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Compare the session entry with the deliveries."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,help:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__state
+msgid ""
+"Compared with the last closing. Already booked: still open, but the last "
+"closing has booked it."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__lot_cost
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__lot_cost
+msgid "Cost change of lots"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__cost_after
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__cost_after
+msgid "Cost changed after delivery"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__cost_manual
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__cost_manual
+msgid "Cost changed by hand"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Create the credit note."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Create the customer invoice."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__create_uid
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_report__create_uid
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot__create_uid
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot_line__create_uid
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_summary__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__create_date
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_report__create_date
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot__create_date
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot_line__create_date
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_summary__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__credit_no_return
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__credit_no_return
+msgid "Credit note without a return"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__currency_id
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_report__currency_id
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_summary__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__invoice_no_order
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__invoice_no_order
+msgid "Customer invoice without an order"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_report__date
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot__date
+msgid "Date"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Deliver the goods, or credit the invoice."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__delivered_not_invoiced
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__delivered_not_invoiced
+msgid "Delivered, not invoiced"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__difference
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_report__difference
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_summary__difference
+msgid "Difference"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__display_name
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_report__display_name
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot__display_name
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot_line__display_name
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_summary__display_name
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_res_company__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__document
+msgid "Document"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,help:dnw_stock_ledger_explain.field_dnw_stock_ledger_report__date
+msgid "Empty means now."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Enter the vendor bill, or post the draft."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Goods left too early. The closing books it."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Goods moved without an order. Check why."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__id
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_report__id
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot__id
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot_line__id
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_summary__id
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_res_company__id
+msgid "ID"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__cost_difference
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__cost_difference
+msgid "Invoice booked another cost"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__no_cost
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__no_cost
+msgid "Invoice booked no cost"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__invoiced_not_delivered
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__invoiced_not_delivered
+msgid "Invoiced, not delivered"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__by_hand
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__by_hand
+msgid "Journal entry by hand"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot_line__kind
+msgid "Kind"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_report__closing_move_id
+msgid "Last Closing"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__write_uid
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_report__write_uid
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot__write_uid
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot_line__write_uid
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_summary__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__write_date
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_report__write_date
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot__write_date
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot_line__write_date
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_summary__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_report__ledger_value
+msgid "Ledger Value"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_report__line_ids
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot__line_ids
+msgid "Line"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.actions.act_window,name:dnw_stock_ledger_explain.action_ledger_line
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_summary__line_count
+msgid "Lines"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__state__new
+#: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_line_search
+msgid "New"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__unexplained
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__unexplained
+msgid "Not explained"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__note
+msgid "Note"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Nothing to do."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__amount
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_summary__amount
+#: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_report_form
+msgid "Now"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Odoo books these products only at closing."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Odoo ignores the product, the ledger does not."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__closing
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__closing
+msgid "Older or changed closing entry"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_report_form
+msgid "Open"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model,name:dnw_stock_ledger_explain.model_dnw_stock_ledger_snapshot_line
+msgid "Open Item at a Stock Closing"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model,name:dnw_stock_ledger_explain.model_dnw_stock_ledger_snapshot
+msgid "Open Items at a Stock Closing"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_line_list
+msgid "Open the document"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__pos_difference
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__pos_difference
+msgid "Point of Sale session"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__pos_open
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__pos_open
+msgid "Point of Sale session is open"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__price_difference
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__price_difference
+msgid "Price difference"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__product_id
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot_line__product_id
+#: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_line_search
+msgid "Product"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Product and components have another value."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__not_tracked
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__not_tracked
+msgid "Product archived or no longer tracked"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__production
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__production
+msgid "Production"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Products valued by lot are not split further."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__quantity
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot_line__quantity
+msgid "Quantity"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__reason
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot_line__reason
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_summary__reason
+#: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_line_search
+msgid "Reason"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Receive the goods, or ask for a credit note."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__received_not_billed
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__received_not_billed
+msgid "Received, not billed"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__report_id
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_summary__report_id
+msgid "Report"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__res_id
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot_line__res_id
+msgid "Res"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__res_model
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot_line__res_model
+msgid "Res Model"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Return the goods, or leave it for the closing."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__return_no_credit
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__return_no_credit
+msgid "Return without a credit note"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__rounding
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__rounding
+msgid "Rounding"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_report_form
+msgid "Show All Lines"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot_line__snapshot_id
+msgid "Snapshot"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__state__solved
+#: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_line_search
+msgid "Solved"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Somebody typed a cost. The closing books it."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__state
+#: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_line_search
+msgid "Status"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Stock Closing"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_report__stock_value
+msgid "Stock Value"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model,name:dnw_stock_ledger_explain.model_dnw_stock_ledger_line
+msgid "Stock and Ledger Difference"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+#: model:ir.actions.server,name:dnw_stock_ledger_explain.action_ledger_report
+#: model:ir.model,name:dnw_stock_ledger_explain.model_dnw_stock_ledger_report
+#: model:ir.ui.menu,name:dnw_stock_ledger_explain.menu_ledger_report
+#: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_line_pivot
+#: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_report_form
+msgid "Stock and Ledger Differences"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model,name:dnw_stock_ledger_explain.model_dnw_stock_ledger_summary
+msgid "Stock and Ledger Differences per Reason"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_report_form
+msgid "Stock and ledger agree. Nothing is open."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__stock_change
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__stock_change
+msgid "Stock count or scrap"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__below_zero
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__below_zero
+msgid "Stock was below zero"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_report__summary_ids
+msgid "Summary"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__tax
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__tax
+msgid "Tax booked on the stock account"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Tax you cannot deduct. Odoo leaves it out of stock."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "The closing books it. Check large amounts."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "The next closing starts clean."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "The price came later. The closing books it."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "The product had no cost or no stock account."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "This module could not find the reason."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_line_list
+#: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_report_form
+msgid "Total"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__transfer
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__transfer
+msgid "Transfer without an order"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__unbuild
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__unbuild
+msgid "Unbuild"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__bill_no_order
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__bill_no_order
+msgid "Vendor bill without an order"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_summary__hint
+msgid "What to do"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Work cost or standard cost of the product."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__wip
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__wip
+msgid "Work in progress entry"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "You have no access to this company."
+msgstr ""
