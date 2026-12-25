@@ -3,7 +3,7 @@
     "version": "18.0.1.0.0",
     "summary": "Inventory valuation and stock valuation against the ledger: see why the stock value and the ledger differ, per product and document",
     "category": "Accounting/Accounting",
-    "author": "Daniel Widjojo",
+    "author": "Daniel Widjojo, danielwidjojo.dev",
     "website": "https://danielwidjojo.dev",
     "support": "hello@danielwidjojo.dev",
     "license": "LGPL-3",
