@@ -69,6 +69,6 @@ The tests for manufacturing, landed costs, dropshipping and Point of Sale are sk
 
 ## Support and licence
 
-[hello@danielwidjojo.dev](mailto:hello@danielwidjojo.dev), https://danielwidjojo.dev
+hello@danielwidjojo.dev
 
 LGPL-3. Author: Daniel Widjojo.
