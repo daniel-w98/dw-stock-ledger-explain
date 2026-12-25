@@ -178,6 +178,8 @@ class TestReasons(LedgerCase):
         self.categories["average"].property_stock_valuation_account_id = account
         # another category keeps the old account in use
         self._product("Other", "fifo")
+        # Odoo remembers the accounts of a product until the end of the transaction
+        self.env.cr.cache.pop("account_product_accounts", None)
         report = self.assertRows([("other_account", order, 100), ("other_account", order, -100)])
         self.assertEqual(set(report.line_ids.account_id.ids), {account.id, self.stock_account.id})
 
@@ -202,7 +204,7 @@ class TestReasons(LedgerCase):
 
     def test_19_dozens(self):
         product = self._product()
-        order = self._purchase(product, quantity=2, price=120, receive=24, product_uom_id=self.env.ref("uom.product_uom_dozen").id)
+        order = self._purchase(product, quantity=2, price=120, receive=24, uom_id=self.env.ref("uom.product_uom_dozen").id)
         report = self.assertRows([("received_not_billed", order, 240)])
         self.assertEqual(report.line_ids.quantity, 24)
         self._bill(order, quantity=1)

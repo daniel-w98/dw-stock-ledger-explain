@@ -105,11 +105,18 @@ class LedgerCase(TransactionCase):
         return credit
 
     def _return(self, picking, quantity):
-        wizard = self.env["stock.return.picking"].with_context(
-            active_id=picking.id, active_ids=picking.ids, active_model="stock.picking").create({})
-        wizard.product_return_moves.quantity = quantity
-        returned = self.env["stock.picking"].browse(wizard.action_create_returns()["res_id"])
+        returned = picking._create_return()
+        returned.move_ids.product_uom_qty = quantity
+        returned.action_confirm()
         return self._transfer(returned, quantity)
+
+    def _scrap(self, product, quantity, **values):
+        scrap = self.env["stock.move"].create({
+            "product_id": product.id, "product_uom_qty": quantity, "quantity": quantity, "is_scrap": True,
+            "company_id": self.company.id, "location_id": self.warehouse.lot_stock_id.id,
+            "location_dest_id": self.company.scrap_location_id.id, **values})
+        scrap._action_scrap()
+        return scrap
 
     def _count(self, product, quantity):
         self.env["stock.quant"].with_context(inventory_mode=True).create({
@@ -171,7 +178,7 @@ class LedgerCase(TransactionCase):
         result = defaultdict(float)
         for values in self.company._action_close_stock_valuation(at_date=date):
             if values["account_id"] in accounts:
-                result[values["account_id"]] += values["debit"] - values["credit"]
+                result[values["account_id"]] += values["balance"]
         return {account: round(amount, 2) for account, amount in result.items() if round(amount, 2)}
 
     def assertRows(self, expected, date=None, msg=None):

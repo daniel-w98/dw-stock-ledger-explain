@@ -137,7 +137,7 @@ class TestApps(LedgerCase):
                 "price_subtotal": amount, "price_subtotal_incl": amount})],
         })
         payment = self.env["pos.make.payment"].with_context(active_id=order.id, active_ids=order.ids).create({
-            "amount": amount, "payment_method_id": session.payment_method_ids.filtered("is_cash_count")[:1].id
+            "amount": amount, "payment_method_id": session.payment_method_ids.filtered(lambda method: method.type == "cash")[:1].id
             or session.payment_method_ids[0].id})
         payment.check()
         return order
@@ -153,8 +153,8 @@ class TestApps(LedgerCase):
         self._pos_order(session, product, 1, invoice=True)
         self.assertRows([("pos_open", session, -20)])
         self._close()
-        session.post_closing_cash_details(session.cash_register_balance_end)
-        session.close_session_from_ui()
+        cash = session.payment_method_ids.filtered(lambda method: method.type == "cash")[:1]
+        session.close_session_from_ui({cash.id: 200})
         self.assertEqual(session.state, "closed")
         report = self.assertRows([("pos_open", session, 20)])
         self.assertEqual(report.line_ids.state, "solved")

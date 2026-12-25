@@ -1,6 +1,6 @@
 {
     "name": "Stock vs Ledger Explained",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "summary": "See why the stock value and the ledger differ, per product and document",
     "category": "Accounting/Accounting",
     "author": "Daniel Widjojo",
@@ -8,7 +8,7 @@
     "support": "hello@danielwidjojo.dev",
     "license": "LGPL-3",
     "depends": ["purchase_stock", "sale_stock"],
-    "data": ["security/ir.model.access.csv", "security/rules.xml", "views/stock_ledger_views.xml"],
+    "data": ["security/ir.access.csv", "views/stock_ledger_views.xml"],
     "images": ["static/description/cover.png", "static/description/cover_screenshot.png"],
     "installable": True,
 }

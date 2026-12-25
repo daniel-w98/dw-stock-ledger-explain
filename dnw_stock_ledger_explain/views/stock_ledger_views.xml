@@ -42,7 +42,7 @@
                             <field name="difference" sum="Total" decoration-bf="1"/>
                             <field name="hint" class="text-muted"/>
                             <field name="line_count" width="60px"/>
-                            <button name="action_open_lines" type="object" string="Open" icon="fa-search"/>
+                            <button name="action_open_lines" type="object" string="Open" icon="search"/>
                         </list>
                     </field>
                 </sheet>
@@ -60,7 +60,7 @@
                 <field name="account_id" optional="hide"/>
                 <field name="reason" width="190px"/>
                 <field name="document" width="170px"/>
-                <button name="action_open_document" type="object" title="Open the document" icon="fa-external-link" invisible="not res_id"/>
+                <button name="action_open_document" type="object" title="Open the document" icon="east" width="40px" invisible="not res_id"/>
                 <field name="product_id" width="170px"/>
                 <field name="quantity" optional="show"/>
                 <field name="amount_closing" sum="Total"/>

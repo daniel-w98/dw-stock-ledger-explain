@@ -55,14 +55,16 @@ class TestClosing(LedgerCase):
         self.assertFalse(self.assertRows([]).line_ids)
 
     def test_05_months(self):
-        """Four months with late prices: each month shows only its own amount."""
+        """Four months with goods received and not billed: each month shows only its own amount."""
         product = self._product()
         for _month in range(4):
             purchase = self._purchase(product, quantity=4)
             sale = self._sale(product, quantity=4)
             self._invoice(sale)
+            self.assertRows([("received_not_billed", purchase, 40)])
             self._bill(purchase, price=15)
-            self.assertRows([("cost_after", sale, -20)])
+            self.assertRows([])
+            self._entry(5)
             self._close()
             self.assertFalse(self.assertRows([]).line_ids)
 

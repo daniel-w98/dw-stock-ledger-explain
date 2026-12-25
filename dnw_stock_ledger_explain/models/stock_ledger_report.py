@@ -33,6 +33,7 @@ REASONS = [
     ("not_tracked", "Product archived or no longer tracked"),
     ("by_hand", "Journal entry by hand"),
     ("lot_cost", "Cost change of lots"),
+    ("accrual", "Accrual entry"),
     ("closing", "Older or changed closing entry"),
     ("rounding", "Rounding"),
     ("unexplained", "Not explained"),
@@ -42,7 +43,7 @@ REASONS = [
 # closing has booked them. All other items are finished then.
 CAN_BE_SOLVED = {
     "received_not_billed", "billed_not_received", "delivered_not_invoiced", "invoiced_not_delivered",
-    "credit_no_return", "return_no_credit", "pos_open", "wip",
+    "credit_no_return", "return_no_credit", "pos_open", "wip", "accrual",
 }
 
 
@@ -230,7 +231,7 @@ class StockLedgerReport(models.TransientModel):
             moves_by_product[move.product_id.id].append(move)
             if move.is_dropship:
                 continue
-            amounts[move_keys[move.id]][account_of[move.product_id.id]] += move.value if move.is_in else -move.value
+            amounts[move_keys[move.id]][account_of[move.product_id.id]] += move.value
 
         self._split_cost_changes(company, products.browse(real_time), moves_by_product, quantities, value_of,
                                  account_of, move_keys, amounts, date)
@@ -265,7 +266,7 @@ class StockLedgerReport(models.TransientModel):
         if date:
             domain &= Domain("date", "<=", datetime.combine(date, time.max))
         return self.env["stock.move"].search_fetch(domain, [
-            "product_id", "date", "value", "quantity", "product_uom", "is_in", "is_out", "is_dropship",
+            "product_id", "date", "value", "quantity", "uom_id", "is_in", "is_out", "is_dropship",
             "purchase_line_id", "sale_line_id", "picking_id",
         ], order="date, id")
 
@@ -273,8 +274,8 @@ class StockLedgerReport(models.TransientModel):
     def _get_quantities(self, moves):
         """Quantity of each move in the product's unit, without goods that belong to somebody else."""
         quantities = {
-            move.id: move.quantity if move.product_uom == move.product_id.uom_id
-            else move.product_uom._compute_quantity(move.quantity, move.product_id.uom_id, round=False)
+            move.id: move.quantity if move.uom_id == move.product_id.uom_id
+            else move.uom_id._compute_quantity(move.quantity, move.product_id.uom_id, round=False)
             for move in moves
         }
         owned = self.env["stock.move.line"]._read_group(
@@ -287,8 +288,8 @@ class StockLedgerReport(models.TransientModel):
     def _get_move_key(self, move):
         """The document a stock move belongs to."""
         product_id = move.product_id.id
-        if move.scrap_id:
-            return ("stock_change", product_id, "stock.scrap", move.scrap_id.id)
+        if move.is_scrap:
+            return ("stock_change", product_id, "stock.move", move.id)
         if move.purchase_line_id:
             line = move.purchase_line_id
             return ("purchase", line.product_id.id, "purchase.order", line.order_id.id)
@@ -330,7 +331,7 @@ class StockLedgerReport(models.TransientModel):
         gaps = {}
         for product in products:
             value = sum(
-                move.value if move.is_in else -move.value
+                move.value
                 for move in moves_by_product[product.id] if not move.is_dropship
             )
             gap = value_of[product.id] - value
@@ -396,7 +397,7 @@ class StockLedgerReport(models.TransientModel):
                 cost = changes[0].value if changes else product.standard_price
             signed = quantities[move.id] if move.is_in else -quantities[move.id]
             quantity += signed
-            yield "own", move, signed * cost - (move.value if move.is_in else -move.value)
+            yield "own", move, signed * cost - move.value
         yield from pass_changes()
 
     @api.model
@@ -431,7 +432,7 @@ class StockLedgerReport(models.TransientModel):
                 quantity -= move_quantity
                 value -= move_quantity * cost
                 # for goods that never entered the stock there is no stored cost to compare with
-                yield "cost_after", move, move.value - move_quantity * cost
+                yield "cost_after", move, (-move.value if move.is_out else move.value) - move_quantity * cost
         yield from pass_changes()
 
     @api.model
@@ -445,7 +446,8 @@ class StockLedgerReport(models.TransientModel):
             quantity = quantities[move.id]
             if not quantity:
                 continue
-            price = move.value / quantity
+            # goods that leave have a negative value
+            price = (move.value if move.is_in else -move.value) / quantity
             if move.is_in:
                 while shorts and unit.compare(quantity, 0) > 0:
                     short_move, short_quantity, short_price = shorts.popleft()
@@ -481,18 +483,20 @@ class StockLedgerReport(models.TransientModel):
 
     @api.model
     def _get_closing_ids(self, company):
-        """Closing entries. Odoo remembers only the last ten, the copies know all since the installation."""
-        param = self.env["ir.config_parameter"].get_param(f"{company.id}.stock_valuation_closing_ids") or ""
-        closing_ids = {int(closing_id) for closing_id in param.split(",") if closing_id}
-        closing_ids.update(self.env["dnw.stock.ledger.snapshot"].search(
-            [("company_id", "=", company.id)]).closing_move_id.ids)
-        if len(closing_ids) >= 10 and company.account_stock_journal_id:
-            # older ones can only be known by what Odoo writes on them
-            closing_ids.update(self.env["account.move"].search([
-                ("company_id", "=", company.id), ("journal_id", "=", company.account_stock_journal_id.id),
-                ("move_type", "=", "entry"), ("ref", "in", list({"Stock Closing", _("Stock Closing")})),
-            ]).ids)
-        return closing_ids
+        """Odoo marks its closing entries."""
+        return set(self.env["account.move"].search(
+            [("company_id", "=", company.id), ("inventory_closing", "=", True)]).ids)
+
+    @api.model
+    def _get_accrual_ids(self, entries):
+        """Entries that Odoo made for open orders. It books all orders of a kind in one sum."""
+        origins = entries
+        while entries := entries.reversed_entry_id - origins:
+            origins |= entries
+        return {
+            move_id for model in ("purchase.order.line", "sale.order.line")
+            for move_id in self.env[model].search([("accrual_move_ids", "in", origins.ids)]).accrual_move_ids.ids
+        }
 
     @api.model
     def _add_ledger(self, company, account_ids, account_of, real_time, move_keys, amounts, ledger, closings, date=None):
@@ -509,6 +513,7 @@ class StockLedgerReport(models.TransientModel):
         ])
         entries = lines.move_id
         closing_ids = self._get_closing_ids(company)
+        accrual_ids = self._get_accrual_ids(entries)
         # one entry can hold several stock moves, and one bill several lines of a product
         stock_moves = defaultdict(list)
         for move in self.env["stock.move"].search_fetch(
@@ -522,22 +527,20 @@ class StockLedgerReport(models.TransientModel):
                 cost.account_move_id.id: cost for cost in self.env["stock.landed.cost"].search(
                     [("company_id", "=", company.id), ("account_move_id", "in", entries.ids)])
             }
-        sessions = {}
-        if "pos.session" in self.env:
-            sessions = {
-                session.move_id.id: session.id for session in self.env["pos.session"].search(
-                    [("company_id", "=", company.id), ("move_id", "in", entries.ids)])
-            }
         late_costs = defaultdict(float)
         landed_done = set()
         for line in lines:
             entry, account_id, balance = line.move_id, line.account_id.id, line.balance
             ledger[account_id] += balance
             origin = entry
-            while origin.id not in closing_ids and origin.reversed_entry_id:
+            while origin.id not in closing_ids and origin.id not in accrual_ids and origin.reversed_entry_id:
                 origin = origin.reversed_entry_id
             if origin.id in closing_ids:
                 closings[account_id] += balance
+                continue
+            if origin.id in accrual_ids:
+                # the reversal has the same key, so both together leave nothing
+                amounts["accrual", False, "account.move", origin.id][account_id] -= balance
                 continue
             product_id = line.product_id.id
             if product_id and product_id in account_of and product_id not in real_time:
@@ -559,7 +562,7 @@ class StockLedgerReport(models.TransientModel):
                     continue
                 key = ("by_hand", False, "account.move", entry.id)
             else:
-                key = self._get_line_key(line, sessions, stock_moves, bill_lines, move_keys)
+                key = self._get_line_key(line, stock_moves, bill_lines, move_keys)
                 if product_id and product_id not in account_of and key not in amounts:
                     key = ("not_tracked", product_id, "product.product", product_id)
             amounts[key][account_id] -= balance
@@ -586,7 +589,7 @@ class StockLedgerReport(models.TransientModel):
         return candidates.pop(index) if len(candidates) > 1 else candidates[0]
 
     @api.model
-    def _get_line_key(self, line, sessions, stock_moves, bill_lines, move_keys):
+    def _get_line_key(self, line, stock_moves, bill_lines, move_keys):
         """The document a journal item belongs to."""
         entry = line.move_id
         product_id = line.product_id.id
@@ -604,8 +607,10 @@ class StockLedgerReport(models.TransientModel):
         sale_line = line.cogs_origin_id.sale_line_ids[:1]
         if sale_line:
             return ("sale", sale_line.product_id.id, "sale.order", sale_line.order_id.id)
-        if entry.id in sessions:
-            return ("pos", False, "pos.session", sessions[entry.id])
+        if "pos_session_ids" in entry._fields:
+            session = (entry.pos_session_ids or entry.reversed_entry_id.pos_session_ids)[:1]
+            if session:
+                return ("pos", False, "pos.session", session.id)
         if "pos_order_ids" in entry._fields and entry.pos_order_ids:
             return ("pos", False, "pos.session", entry.pos_order_ids[:1].session_id.id)
         if (entry.id, product_id) in stock_moves:
@@ -676,7 +681,7 @@ class StockLedgerReport(models.TransientModel):
                 [("order_id", "in", order_ids), ("product_id", "in", product_ids)])
         for order_line in order_lines:
             values = result[kind, order_line.product_id.id, order_line._name[:-5], order_line.order_id.id]
-            values["done"] += order_line.product_uom_id._compute_quantity(
+            values["done"] += (order_line.uom_id if kind == "purchase" else order_line.product_uom_id)._compute_quantity(
                 order_line.qty_received if kind == "purchase" else order_line.qty_delivered,
                 order_line.product_id.uom_id, round=False)
             for line in order_line.invoice_lines:
@@ -810,6 +815,7 @@ class StockLedgerSummary(models.TransientModel):
             "not_tracked": _("Odoo ignores the product, the ledger does not."),
             "by_hand": _("Check the entry. It has no stock document."),
             "lot_cost": _("Products valued by lot are not split further."),
+            "accrual": _("Odoo takes it back on the next day."),
             "closing": _("The next closing starts clean."),
             "rounding": _("Nothing to do."),
             "unexplained": _("This module could not find the reason."),

@@ -36,7 +36,7 @@ Requirements: LED-06
 
 ### FT-LED-04 Return to the vendor
 Requirements: LED-06
-- Steps: buy 10, confirm the bill. On the receipt, press **Return**, return 3 and validate. Check. Create a credit note on the bill for 3 and confirm it. Check.
+- Steps: buy 10, confirm the bill. On the receipt, press **Return**. On the new transfer set quantity 3 and validate. Check. Create a credit note on the bill for 3 and confirm it. Check.
 - Expected: first Return without a credit note, -30. Then no line.
 
 ### FT-LED-05 Price credit without a return
@@ -68,7 +68,7 @@ Requirements: LED-08
 ### FT-LED-10 The price comes after the sale
 Requirements: LED-12
 - Steps: buy 10 without a bill. Sell 4 and confirm the invoice. Create the bill, change the price to 15, confirm it.
-- Expected: Cost changed after delivery, Difference -20, document is the sales order.
+- Expected: no line for the product. Odoo 20 corrects the delivery itself.
 
 ### FT-LED-11 Cost typed by hand
 Requirements: LED-12
@@ -83,7 +83,7 @@ Requirements: LED-12
 
 ### FT-LED-13 Closing and the next month (Enterprise)
 Requirements: LED-03, LED-04, LED-05
-- Steps: buy 10. **Accounting > Review > Inventory > Inventory Valuation**, press **Generate Entry** and post the entry. Check. Confirm the bill of your order. Check. Generate and post again. Check.
+- Steps: buy 10. **Accounting > Review > Inventory > Inventory Valuation**, press **Generate Entries**. Odoo posts the entries. Check on the same day. Confirm the bill of your order. Check. Press **Generate Entries** again. Check.
 - Expected: after the first closing the order shows Received, not billed, At Last Closing 100, Now 100, Difference 0, status Already booked, and Difference at the top is 0. After the bill the line is Solved, Difference -100. After the second closing there is no line. Last Closing at the top names the newest entry.
 
 ### FT-LED-14 Who sees the report

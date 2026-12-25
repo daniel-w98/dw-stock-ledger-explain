@@ -14,7 +14,7 @@ Every module passes four roles, in this order. Each role hands over a written re
 The documents are in `docs`. A module is released only when no serious problem from quality assurance is open.
 
 **Rules for every module**
-- Odoo 19 first. Works on Community, and also on Enterprise.
+- Odoo 20 version. Works on Community, and also on Enterprise.
 - Depends only on free Odoo apps. Licence LGPL-3.
 - Technical names start with `dnw`. Users see plain English.
 - We only claim what we have tested. Known limits are written in the README.

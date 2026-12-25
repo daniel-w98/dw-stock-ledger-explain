@@ -1,6 +1,6 @@
 # Stock vs Ledger Explained: user guide
 
-For Odoo 19, Community and Enterprise. Free, LGPL-3.
+For Odoo 20, Community and Enterprise. Free, LGPL-3.
 
 ## What it does
 
@@ -16,7 +16,7 @@ The example is the demo company Blue Harbor Supply. Its last closing is dated 30
 
 ![The report with stock value, ledger value, difference and the reasons](../dnw_stock_ledger_explain/static/description/01_overview_ee.png)
 
-It shows Stock Value 11,826, Ledger Value 11,816 and Difference 10. The 10 looks harmless. It is made of large amounts that go in both directions.
+It shows Stock Value 11,826, Ledger Value 11,646 and Difference 180. The 180 looks harmless. It is made of large amounts that go in both directions.
 
 ### 2. Look behind the amounts
 
@@ -32,12 +32,11 @@ Press **Show All Lines**.
 | P00002 | 40 coils, the bill arrived after closing | Received, not billed | -3,400 | Solved |
 | S00002 | 5 water pumps delivered, not invoiced | Delivered, not invoiced | -1,300 | New |
 | P00005 | 50 ball valves billed, not received | Billed, not received | -600 | New |
-| Journal entry | An entry by hand on the stock account | Journal entry by hand | -250 | New |
+| Journal entry | An entry by hand on the stock account | Journal entry by hand | -150 | New |
 | P00001 | Price credit of 104, nothing returned | Credit note without a return | 104 | New |
-| S00003 | Coils sold before the higher price was known | Cost changed after delivery | -70 | New |
 | Stock count | 12 filters fewer than expected | Stock count or scrap | -54 | New |
 
-The Difference column adds up to 10.
+The Difference column adds up to 180.
 
 ### 3. Solve what you can
 
@@ -55,14 +54,16 @@ Open a document with the button next to its name. Press **Calculate** again when
 
 The closing is Odoo's own function. This module does not make it.
 
-- **Enterprise:** **Accounting > Review > Inventory > Inventory Valuation**, choose the date, press **Generate Entry**, then post the entry.
-- **Community:** we found no menu for this screen in Odoo 19 Community. Close as you do today. Odoo's automatic closing is also covered.
+- **Enterprise:** **Accounting > Review > Inventory > Inventory Valuation**, choose the date and press **Generate Entries**. Odoo posts the entries itself, the closing entry and its accrual entries.
+- **Community:** we found no menu for this screen in Odoo 20 Community. Close as you do today. Odoo's automatic closing is also covered.
 
-The module saves a copy of the open items when the entry is created. Post the entry right away, and do not edit its amounts. An edited entry shows as **Older or changed closing entry**.
+The module saves a copy of the open items when the closing entry is created. Do not edit its amounts. An edited entry shows as **Older or changed closing entry**.
 
 ### 5. Check after closing
 
-Open the report again. With the entry posted, the Difference is 0. Lines that can still be solved show **Already booked**. Next month they show **Solved** when the bill or invoice arrives.
+Open the report again on the same day. With the entry posted, the Difference is 0. Lines that can still be solved show **Already booked**. Next month they show **Solved** when the bill or invoice arrives.
+
+Odoo 20's **Generate Entries** also books accrual entries for open orders and takes them back on the next day. The report shows such an entry as **Accrual entry** until then. The open orders stay in the list. If Odoo also made a closing entry, the row **Accrual entry** changes to **Solved** when the entry is taken back, and stays until the next closing.
 
 To see a month end later, set **Date** to the last day of the month and press **Calculate**. Bills that arrive later also change old stock values, so the figures can differ from what you saw on that day.
 
@@ -82,8 +83,8 @@ A positive amount means the stock value is higher than the ledger. The examples 
 | Invoice booked another cost | Quantities agree, the customer invoice booked a cost unlike the delivery | No tested example | Compare the invoice with the delivery. |
 | Invoice booked no cost | Quantities agree, the invoice booked no cost | No tested example | The product had no cost or no stock account. |
 | Booked on another account | The goods are on one account and the booking on another | A bill line moved to an expense account: +100 | Check the account of the bill and the category. |
-| Cost changed after delivery | The price became known after the goods had left | 4 of 10 sold at 10, then the bill says 15: -20 | The price came later. The closing books it. |
-| Stock was below zero | Goods were delivered before they were in stock | Sell 4 at cost 10, then buy at 12: -8 | Goods left too early. The closing books it. |
+| Cost changed after delivery | The price became known after the goods had left, and Odoo did not correct the delivery. For one late bill Odoo 20 corrects it itself | Several late price changes over months | The price came later. The closing books it. |
+| Stock was below zero | Goods were delivered before they were in stock | Sell 4 at cost 10, then buy at 12 and bill: -8 | Goods left too early. The closing books it. |
 | Cost changed by hand | Someone typed a new cost for goods in stock | 10 pieces, cost 10 changed to 13: +30. Value of a receipt adjusted from 100 to 130: +30 | Somebody typed a cost. The closing books it. |
 | Production | A manufactured product has another value than its components | Extra cost of 5 on a manufacturing order: +5 | Work cost or standard cost of the product. |
 | Unbuild | Taking a product apart gave another value | No tested example | Product and components have another value. |
@@ -98,6 +99,7 @@ A positive amount means the stock value is higher than the ledger. The examples 
 | Booked at closing only | The product has periodic valuation | 10 received at 10: +100. After closing, 4 sold: -40 | Odoo books these products only at closing. |
 | Product archived or no longer tracked | Odoo no longer counts the product, the ledger still has its value | 100 booked, then the product is archived: -100 | Odoo ignores the product, the ledger does not. |
 | Journal entry by hand | An entry that no stock or order document created | Debit of 25 on the stock account: -25 | Check the entry. It has no stock document. |
+| Accrual entry | Odoo booked an entry for open orders with **Generate Entries**, until it is taken back | 10 received, not billed: Received, not billed +100 and Accrual entry -100 | Odoo takes it back on the next day. |
 | Cost change of lots | A cost gap on a product valued by lot | No tested example | Products valued by lot are not split further. |
 | Older or changed closing entry | A closing entry the module has no matching copy for | Closing made before installation, bill of 100 afterwards: -100 | The next closing starts clean. |
 | Rounding | Cents left from rounding | Six months of late bills on six products: less than 2 in total | Nothing to do. |
@@ -121,13 +123,13 @@ The closing booked it, and no later document can change it, for example a stock 
 Your products use periodic valuation. The module is made for perpetual valuation.
 
 **Can I see which product is behind a Point of Sale line?**
-No. A Point of Sale line is per session.
+No. A Point of Sale line is per session. A session can have several entries, for example sales and refunds. Each belongs to its session.
 
 **Can the accountant open every document?**
 The names are always shown. Opening needs the normal rights for that document.
 
-**Does it work on Odoo 20?**
-No. It is for Odoo 19 only. Odoo 20 shows four reasons itself, but not the product and the document.
+**Odoo 20 already shows some reasons. Why this module?**
+Odoo 20 shows four reasons itself, as totals. It does not split the difference by product and document. This version of the module is for Odoo 20 only.
 
 ## Contact
 

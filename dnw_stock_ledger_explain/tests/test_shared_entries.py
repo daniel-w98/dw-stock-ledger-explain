@@ -122,10 +122,7 @@ class TestSharedEntries(LedgerCase):
     def test_08_scrap(self):
         product = self._product()
         self._bill(self._purchase(product))
-        scrap = self.env["stock.scrap"].create({
-            "product_id": product.id, "scrap_qty": 2, "company_id": self.company.id,
-            "location_id": self.warehouse.lot_stock_id.id})
-        scrap.action_validate()
+        scrap = self._scrap(product, 2)
         self.assertRows([("stock_change", scrap, -20)])
 
     def test_09_scrap_in_production(self):
@@ -140,10 +137,7 @@ class TestSharedEntries(LedgerCase):
         order._set_qty_producing()
         order.move_raw_ids.write({"quantity": 6, "picked": True})
         order.button_mark_done()
-        scrap = self.env["stock.scrap"].create({
-            "product_id": part.id, "scrap_qty": 2, "production_id": order.id, "company_id": self.company.id,
-            "location_id": self.warehouse.lot_stock_id.id})
-        scrap.action_validate()
+        scrap = self._scrap(part, 2, raw_material_production_id=order.id)
         self.assertRows([("stock_change", scrap, -20)])
 
     def test_10_repair(self):
@@ -155,7 +149,6 @@ class TestSharedEntries(LedgerCase):
             "move_ids": [Command.create({
                 "product_id": part.id, "product_uom_qty": 2, "repair_line_type": "add"})]})
         repair.action_validate()
-        repair.action_repair_start()
         repair.move_ids.write({"quantity": 2, "picked": True})
         repair.action_repair_end()
         self.assertRows([("transfer", repair, -20)])

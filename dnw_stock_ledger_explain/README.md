@@ -1,6 +1,6 @@
 # Stock vs Ledger Explained
 
-Shows why the stock value and the stock account in the ledger differ, per product and document. Odoo 19, Community and Enterprise.
+Shows why the stock value and the stock account in the ledger differ, per product and document. Odoo 20, Community and Enterprise.
 
 It explains. It never books, changes or corrects anything.
 
@@ -58,7 +58,9 @@ All reasons with examples are in the [user guide](../docs/user-guide.md).
 ## Limits
 
 - It explains and never books anything.
-- It is for Odoo 19 only. Odoo 20 shows four reasons itself, but not the product and the document.
+- It is for Odoo 20 only. Odoo 20 shows four reasons itself, but does not split the difference by product and document.
+- Odoo 20 corrects the entry of a delivery itself when the bill comes later with another price. **Cost changed after delivery** does not appear for that case. It can still appear with several late price changes.
+- Odoo 20's **Generate Entries** also books accrual entries for open orders and takes them back on the next day. The report shows such an entry as **Accrual entry** until then. The open orders stay in the list.
 - It is made for perpetual valuation. With periodic valuation every product shows one amount, **Booked at closing only**.
 - A closing made before the installation gives one line per account, **Older or changed closing entry**, until the next closing.
 - Products valued by lot are not split further.
@@ -67,14 +69,15 @@ All reasons with examples are in the [user guide](../docs/user-guide.md).
 - Opening a document uses your own rights. You may see a document name but not be allowed to open it.
 - For kits on a past date, the amount is right but the quantity is today's.
 - When the cost method of a category changed after stock moves, the effect shows as **Cost changed after delivery**. The total stays right.
-- Speed on a test database with 10,000 products and 200,000 stock moves: 12 seconds, with up to 1.9 GB of memory. For larger databases, check the memory limits of your server first.
+- Speed was not measured on Odoo 20. For large databases, check the memory limits of your server first.
 
 ## Technical notes
 
 - Temporary models: `dnw.stock.ledger.report`, `dnw.stock.ledger.line`, `dnw.stock.ledger.summary`.
 - Stored models: `dnw.stock.ledger.snapshot`, `dnw.stock.ledger.snapshot.line` (the copy made at each closing).
 - Extended method: `res.company.action_close_stock_valuation`, which also covers the automatic closing.
-- The calculation runs with system rights, because accountants may not read all stock documents. It is limited to the chosen company, which must be one of the user's companies. Record rules limit all five models to the user's companies.
+- Closing entries are recognised by the mark Odoo 20 sets on them.
+- The calculation runs with system rights, because accountants may not read all stock documents. It is limited to the chosen company, which must be one of the user's companies. Access rules limit all five models to the user's companies.
 - Manufacturing, repairs, Point of Sale and landed costs are handled when they are installed. They are not required.
 
 ## Tests

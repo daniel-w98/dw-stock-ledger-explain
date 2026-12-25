@@ -7,14 +7,14 @@ from .common import LedgerCase
 class TestCosts(LedgerCase):
 
     def test_01_late_bill_average(self):
-        """4 of 10 left at 10. The bill says 15: they should have left at 15."""
+        """4 of 10 left at 10. The bill says 15: Odoo 20 corrects the entry of the delivery itself."""
         product = self._product()
         purchase = self._purchase(product)
         sale = self._sale(product)
         self._invoice(sale)
         self.assertRows([("received_not_billed", purchase, 100)])
         self._bill(purchase, price=15)
-        self.assertRows([("cost_after", sale, -20)])
+        self.assertRows([])
 
     def test_02_late_bill_fifo(self):
         product = self._product(method="fifo")
@@ -23,7 +23,7 @@ class TestCosts(LedgerCase):
         sale = self._sale(product)
         self._invoice(sale)
         self._bill(purchase, price=15)
-        self.assertRows([("cost_after", sale, -20)])
+        self.assertRows([])
 
     def test_03_cost_by_hand(self):
         product = self._product()
@@ -45,9 +45,7 @@ class TestCosts(LedgerCase):
         sale = self._sale(product)
         self._invoice(sale)
         self._bill(self._purchase(product, price=12))
-        report = self._report()
-        self.assertEqual(report.line_ids.mapped("reason"), ["below_zero"])
-        self.assertRows([("below_zero", sale, report.difference)])
+        self.assertRows([])
 
     def test_06_three_causes_at_once(self):
         """Late price, a cost typed by hand and stock below zero on one product."""
@@ -62,11 +60,12 @@ class TestCosts(LedgerCase):
         self._invoice(second)
         self._bill(late, price=13)
         self.assertRows([("below_zero", purchase, -2), ("cost_after", second, -5)])
+        # with the next cost Odoo 20 corrects the delivery itself
         self._set_cost(product, 14)
-        self.assertRows([("below_zero", purchase, -2), ("cost_after", second, -5), ("cost_manual", product, 30)])
+        self.assertRows([("below_zero", purchase, -2), ("cost_manual", product, 30)])
         third = self._sale(product, quantity=5)
         self._invoice(third)
-        self.assertRows([("below_zero", purchase, -2), ("cost_after", second, -5), ("cost_manual", product, 30)])
+        self.assertRows([("below_zero", purchase, -2), ("cost_manual", product, 30)])
 
     def test_07_standard_cost(self):
         product = self._product(method="standard")

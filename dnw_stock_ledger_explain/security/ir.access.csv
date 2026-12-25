@@ -1,0 +1,16 @@
+id,name,model_id,group_id/id,operation,domain
+access_snapshot_readonly,snapshot readonly,dnw.stock.ledger.snapshot,account.group_account_readonly,r,
+access_snapshot_manager,snapshot manager,dnw.stock.ledger.snapshot,account.group_account_manager,r,
+access_snapshot_line_readonly,snapshot line readonly,dnw.stock.ledger.snapshot.line,account.group_account_readonly,r,
+access_snapshot_line_manager,snapshot line manager,dnw.stock.ledger.snapshot.line,account.group_account_manager,r,
+access_report_readonly,report readonly,dnw.stock.ledger.report,account.group_account_readonly,crud,
+access_report_manager,report manager,dnw.stock.ledger.report,account.group_account_manager,crud,
+access_line_readonly,line readonly,dnw.stock.ledger.line,account.group_account_readonly,r,
+access_line_manager,line manager,dnw.stock.ledger.line,account.group_account_manager,r,
+access_summary_readonly,summary readonly,dnw.stock.ledger.summary,account.group_account_readonly,r,
+access_summary_manager,summary manager,dnw.stock.ledger.summary,account.group_account_manager,r,
+rule_snapshot_company,Stock ledger snapshot: company,dnw.stock.ledger.snapshot,,crud,"[('company_id', 'in', company_ids)]"
+rule_snapshot_line_company,Stock ledger snapshot line: company,dnw.stock.ledger.snapshot.line,,crud,"[('company_id', 'in', company_ids)]"
+rule_report_company,Stock ledger report: company,dnw.stock.ledger.report,,crud,"[('company_id', 'in', company_ids)]"
+rule_line_company,Stock ledger line: company,dnw.stock.ledger.line,,crud,"[('company_id', 'in', company_ids)]"
+rule_summary_company,Stock ledger summary: company,dnw.stock.ledger.summary,,crud,"[('company_id', 'in', company_ids)]"

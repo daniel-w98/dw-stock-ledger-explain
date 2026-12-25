@@ -1,12 +1,12 @@
 # Stock vs Ledger Explained: requirements
 
-Odoo 19, Community and Enterprise. Module `dnw_stock_ledger_explain`.
+Odoo 20, Community and Enterprise. Module `dnw_stock_ledger_explain`.
 
 ## Background
 
-A company has two numbers for its stock: the value in Inventory and the balance of the stock accounts in Accounting. At month end they should agree. When they do not, Odoo 19 shows one total per account and books it with one closing entry. It does not say which product, order or reason caused it.
+A company has two numbers for its stock: the value in Inventory and the balance of the stock accounts in Accounting. At month end they should agree. When they do not, Odoo 20 shows totals per account, with four accruals, and books them with its closing. It does not split them by product, document and reason.
 
-A small total can hide large items. In the demo company the difference is 10. Behind it are, among others, 4,680 of goods received without a bill and 1,300 of goods delivered without an invoice.
+A small total can hide large items. In the demo company the difference is 180. Behind it are, among others, 4,680 of goods received without a bill and 1,300 of goods delivered without an invoice.
 
 **Goal:** split the difference into lines with a reason, a product and a document, and show what changed since the last closing.
 
@@ -14,13 +14,13 @@ A small total can hide large items. In the demo company the difference is 10. Be
 
 ## Gap
 
-| Need | Standard Odoo 19 | Module adds |
+| Need | Standard Odoo 20 | Module adds |
 |---|---|---|
-| Know what the difference is made of | One amount per account | Reason, product and document |
+| Know what the difference is made of | Totals per account and four accruals | Reason, product and document |
 | Know what is new since the last closing | Nothing | A copy at each closing and a status per line |
 | Know what to do | Nothing on this total | A short hint per reason |
 
-Enterprise has lists of goods waiting for a bill or invoice. They are not linked to the difference. Odoo 20 shows four reasons itself, but not the product and the document.
+Enterprise has lists of goods waiting for a bill or invoice. They are not split per product in the difference.
 
 ## Requirements
 
@@ -39,7 +39,7 @@ Accept: a draft closing entry changes nothing. After posting it, the lines are b
 Accept: 10 received, then closing: Already booked, 100, Difference 0. Then the bill: Solved, -100. After the next closing the line is gone.
 
 **LED-05 Finished items leave** (must). After a closing, only items that a later document can still change stay visible.
-Accept: four months, each with a late price and a closing: each month shows only its own -20.
+Accept: four months, each with goods received and not billed and a closing: each month shows only its own amount.
 
 **LED-06 Purchases** (must). Received and billed quantities of the order are compared.
 Accept:
@@ -58,7 +58,7 @@ Accept:
 - Delivered on one line and invoiced on another line of the same order: nothing is open.
 
 **LED-08 Without an order or stock document** (must).
-Accept: a bill of 5 at 10 gives Vendor bill without an order, -50. An invoice of 3 gives Customer invoice without an order, +30. A debit of 25 on the stock account gives Journal entry by hand, -25. A count of 10 gives Stock count or scrap, +100. A transfer of 2 without an order gives Transfer without an order, -20. A scrap of 2 gives Stock count or scrap, -20, on the scrap order, also in manufacturing. A count that books itself through the loss account of the location gives nothing.
+Accept: a bill of 5 at 10 gives Vendor bill without an order, -50. An invoice of 3 gives Customer invoice without an order, +30. A debit of 25 on the stock account gives Journal entry by hand, -25. A count of 10 gives Stock count or scrap, +100. A transfer of 2 without an order gives Transfer without an order, -20. A scrap of 2 gives Stock count or scrap, -20, on the scrap move, also in manufacturing. A count that books itself through the loss account of the location gives nothing.
 
 **LED-09 Accounts and tracking** (must).
 Accept: a bill line moved to an expense account gives Booked on another account, +100. A changed category account shows +100 and -100 on the two accounts. An archived product with 100 booked gives Product archived or no longer tracked, -100.
@@ -71,10 +71,10 @@ Accept: 2 dozen ordered at 120 per dozen and received gives quantity 24, +240. A
 
 **LED-12 Cost changes** (must). A gap between today's stock value and the values of the moves is split by cause.
 Accept:
-- 4 of 10 sold at 10, then the bill says 15: Cost changed after delivery, -20, on the sales order (average and FIFO).
+- 4 of 10 sold at 10, then the bill says 15: nothing is open, because Odoo 20 corrects the delivery itself (average and FIFO). Several late price changes can still give Cost changed after delivery.
 - 10 in stock, cost typed from 10 to 13: Cost changed by hand, +30.
 - The value of a billed receipt adjusted from 100 to 130: Cost changed by hand, +30, on the purchase order.
-- Sold 4 at cost 10 before buying at 12: Stock was below zero, -8.
+- Sold 4 at cost 10 before buying at 12 and billing: Stock was below zero, -8 (average).
 - Standard cost 10, bought 10 at 13 and billed: Price difference, -30. With a price difference account on the category: nothing.
 - Late price, typed cost and stock below zero on one product are shown apart.
 - A product valued by lot shows the whole gap as Cost change of lots.
@@ -90,7 +90,7 @@ Accept:
 - Subcontracting: 2 at 7 received shows Received, not billed, +14 on the purchase order.
 - Kits: the sales order shows the quantity of kits.
 - Repairs: 2 parts used gives Transfer without an order, -20, on the repair order.
-- Point of Sale: an open session with 2 sold shows -20. After closing the session the line is Solved.
+- Point of Sale: an open session with 2 sold shows -20. After closing the session the line is Solved. A session can have several entries (sales, refunds), each belongs to its session.
 
 **LED-14 Past dates and old closings** (must). A report for a date uses the data up to that date and the last copy before it.
 Accept: a closing made before installation gives one line, Older or changed closing entry, until the next closing. Twelve closings are all recognised.
@@ -104,10 +104,11 @@ Accept: the line of a purchase order shows its number, and the button opens that
 ## Out of scope and known limits
 
 - Booking or correcting anything.
-- Odoo 20 and Odoo 18.
+- Older Odoo versions.
 - Splitting products valued by lot, or Point of Sale sessions, further.
 - A full explanation for periodic valuation.
 - Explaining closings made before the installation.
 - A report for a past date can differ from what was seen on that day.
-- Large databases have not been measured.
+- Speed with large databases has not been measured on Odoo 20.
+- An accrual entry of Odoo 20 covers all open orders of a kind in one sum. The report shows it as one row, **Accrual entry**, and does not split it by order.
 - Installing also installs Purchase, Sales and Inventory.

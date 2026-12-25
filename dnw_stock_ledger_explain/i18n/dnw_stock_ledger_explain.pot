@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0-20260817\n"
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 20:40+0000\n"
-"PO-Revision-Date: 2026-12-24 20:40+0000\n"
+"POT-Creation-Date: 2026-12-25 07:04+0000\n"
+"PO-Revision-Date: 2026-12-25 07:04+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -33,6 +33,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_summary__account_id
 #: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_line_search
 msgid "Account"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__accrual
+#: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__accrual
+msgid "Accrual entry"
 msgstr ""
 
 #. module: dnw_stock_ledger_explain
@@ -145,10 +151,6 @@ msgstr ""
 
 #. module: dnw_stock_ledger_explain
 #: model:ir.model,name:dnw_stock_ledger_explain.model_res_company
-msgid "Companies"
-msgstr ""
-
-#. module: dnw_stock_ledger_explain
 #: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__company_id
 #: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_report__company_id
 #: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_snapshot__company_id
@@ -434,6 +436,12 @@ msgid "Odoo ignores the product, the ledger does not."
 msgstr ""
 
 #. module: dnw_stock_ledger_explain
+#. odoo-python
+#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
+msgid "Odoo takes it back on the next day."
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
 #: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__closing
 #: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__closing
 msgid "Older or changed closing entry"
@@ -571,6 +579,12 @@ msgid "Rounding"
 msgstr ""
 
 #. module: dnw_stock_ledger_explain
+#: model:ir.module.module,summary:base.module_dnw_stock_ledger_explain
+msgid ""
+"See why the stock value and the ledger differ, per product and document"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
 #: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_report_form
 msgid "Show All Lines"
 msgstr ""
@@ -596,12 +610,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:dnw_stock_ledger_explain.field_dnw_stock_ledger_line__state
 #: model_terms:ir.ui.view,arch_db:dnw_stock_ledger_explain.view_ledger_line_search
 msgid "Status"
-msgstr ""
-
-#. module: dnw_stock_ledger_explain
-#. odoo-python
-#: code:addons/dnw_stock_ledger_explain/models/stock_ledger_report.py:0
-msgid "Stock Closing"
 msgstr ""
 
 #. module: dnw_stock_ledger_explain
@@ -639,6 +647,11 @@ msgstr ""
 #: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_line__reason__stock_change
 #: model:ir.model.fields.selection,name:dnw_stock_ledger_explain.selection__dnw_stock_ledger_summary__reason__stock_change
 msgid "Stock count or scrap"
+msgstr ""
+
+#. module: dnw_stock_ledger_explain
+#: model:ir.module.module,shortdesc:base.module_dnw_stock_ledger_explain
+msgid "Stock vs Ledger Explained"
 msgstr ""
 
 #. module: dnw_stock_ledger_explain

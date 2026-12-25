@@ -1,19 +1,18 @@
-# Stock vs Ledger Explained for Odoo 19
+# Stock vs Ledger Explained for Odoo 20
 
 The stock value in Inventory and the stock account in Accounting do not agree. This module shows which product, document and reason make up the difference. It explains and never books anything. Free and open source.
 
-**Example** from the demo company: stock value 11,826, ledger value 11,816. The difference of 10 is made of these lines:
+**Example** from the demo company: stock value 11,826, ledger value 11,646. The difference of 180 is made of these lines:
 
 | Reason | Difference |
 |---|---|
 | Received, not billed | 2,180 |
 | Delivered, not invoiced | -1,300 |
 | Billed, not received | -600 |
-| Journal entry by hand | -250 |
+| Journal entry by hand | -150 |
 | Credit note without a return | 104 |
-| Cost changed after delivery | -70 |
 | Stock count or scrap | -54 |
-| **Total** | **10** |
+| **Total** | **180** |
 
 The difference here is compared with what the last closing already booked. See the [user guide](docs/user-guide.md).
 
@@ -25,7 +24,7 @@ The difference here is compared with what the last closing already booked. See t
 
 ## Install
 
-1. Download this repository, branch `19.0`, and add its folder to `addons_path`.
+1. Download this repository, branch `20.0`, and add its folder to `addons_path`.
 2. Restart Odoo. Turn on developer mode and choose **Apps > Update Apps List**.
 3. Remove the **Apps** filter, search for **Stock vs Ledger Explained** and press **Activate**.
 
@@ -33,7 +32,7 @@ It also installs Purchase, Sales and Inventory. Try new modules on a copy of you
 
 ## Good to know
 
-- It is for Odoo 19 only. Odoo 20 shows four reasons itself, but not the product and the document.
+- It is for Odoo 20 only. Odoo 20 shows four reasons itself, but does not split the difference by product and document.
 - It is made for perpetual valuation. Known limits are in the [module README](dnw_stock_ledger_explain/README.md).
 
 ## Documents
